@@ -5,6 +5,12 @@ on:
     branches: [main]
   pull_request:
   workflow_call:
+  # Manual trigger. Kept in the template because it is the only way to get a
+  # real CI verdict on a branch when the pull_request event is not firing —
+  # which is exactly the state this repo was in on 2026-08-06 (zero runs
+  # created for PR #9, reproduced with a plain `runs-on: ubuntu-latest`, so not
+  # caused by the workflow content). Absence of checks is NOT a green build.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -30,7 +36,7 @@ jobs:
     # Authorized: CLAUDE.md scoped public-repo exception, Tainan TG 2026-06-06.
     # Both branches must be the SAME TYPE (array) — a ternary mixing a string
     # and an array is rejected by the Actions parser and the run never starts.
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private == false && 'ubuntu-latest' || fromJSON('["self-hosted","dfl-runner"]') }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
