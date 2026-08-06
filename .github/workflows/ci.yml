@@ -28,7 +28,9 @@ jobs:
     # selects ubuntu-latest, so an unresolved expression queues visibly on the
     # self-hosted runner instead of silently running on a GitHub-hosted one.
     # Authorized: CLAUDE.md scoped public-repo exception, Tainan TG 2026-06-06.
-    runs-on: ${{ github.event.repository.private == false && 'ubuntu-latest' || fromJSON('["self-hosted","dfl-runner"]') }}
+    # Both branches must be the SAME TYPE (array) — a ternary mixing a string
+    # and an array is rejected by the Actions parser and the run never starts.
+    runs-on: ${{ github.event.repository.private == false && fromJSON('["ubuntu-latest"]') || fromJSON('["self-hosted","dfl-runner"]') }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
