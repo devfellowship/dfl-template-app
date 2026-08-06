@@ -30,7 +30,7 @@ jobs:
     # Authorized: CLAUDE.md scoped public-repo exception, Tainan TG 2026-06-06.
     # Both branches must be the SAME TYPE (array) — a ternary mixing a string
     # and an array is rejected by the Actions parser and the run never starts.
-    runs-on: ${{ github.event.repository.private == false && fromJSON('["ubuntu-latest"]') || fromJSON('["self-hosted","dfl-runner"]') }}
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
