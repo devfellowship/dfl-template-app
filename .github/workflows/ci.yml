@@ -16,8 +16,19 @@ concurrency:
 
 jobs:
   ci:
-    # Public repo: self-hosted dfl-runner blocked (allows_public=false). Authorized Tainan TG 2026-06-06.
-    runs-on: ubuntu-latest
+    # Runner is chosen by repository VISIBILITY, because the two CLAUDE.md rules
+    # pull in opposite directions and this single file has to satisfy both:
+    #   * PRIVATE devfellowship/* repos MUST run on the self-hosted dfl-runner.
+    #   * PUBLIC devfellowship/* repos CANNOT — the runner group is
+    #     allows_public_repositories=false, so a public repo queues forever.
+    # dfl-template-app itself is public; every repo generated FROM it is private,
+    # so hard-coding either value leaves half the fleet wrong. (This repo already
+    # flip-flopped once: PR #7 -> dfl-runner, PR #8 -> ubuntu-latest.)
+    # Fail-safe direction is dfl-runner: ONLY an explicit `private == false`
+    # selects ubuntu-latest, so an unresolved expression queues visibly on the
+    # self-hosted runner instead of silently running on a GitHub-hosted one.
+    # Authorized: CLAUDE.md scoped public-repo exception, Tainan TG 2026-06-06.
+    runs-on: ${{ github.event.repository.private == false && 'ubuntu-latest' || fromJSON('["self-hosted","dfl-runner"]') }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4

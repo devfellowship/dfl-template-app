@@ -1,7 +1,7 @@
 schema: v1
 name: dfl-template-app
 kind: template
-description: DFL template repo — Vite + React + Tailwind v4 + @dfl/components + auth boilerplate
+description: DFL template repo — Vite + React 19 + Tailwind v4 + @devfellowship/components v3 + auth boilerplate
 team: dfl
 visibility: public
 

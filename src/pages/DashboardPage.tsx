@@ -1,22 +1,21 @@
-import { useAuth } from "@devfellowship/components";
+import { useNavigate } from "react-router-dom";
+import { Card, CardContent, CardHeader, CardTitle } from "@devfellowship/components";
+import AppLayout from "../components/AppLayout";
 
 export default function DashboardPage() {
-  const { logout } = useAuth();
+  const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-brand-50 p-8">
-      <div className="max-w-4xl mx-auto">
-        <header className="flex items-center justify-between mb-8">
-          <h1 className="text-2xl font-bold text-brand-900">Dashboard</h1>
-          <button
-            onClick={() => logout()}
-            className="text-sm text-brand-600 hover:text-brand-800 transition-colors"
-          >
-            Sign out
-          </button>
-        </header>
-        <p className="text-brand-700">Welcome! Start building here.</p>
-      </div>
-    </div>
+    <AppLayout activeUrl="/" onNavigate={(url) => navigate(url)} title="Home">
+      <Card>
+        <CardHeader>
+          <CardTitle>Hello, fellow</CardTitle>
+        </CardHeader>
+        <CardContent className="text-muted-foreground">
+          Start building here. This shell comes from{" "}
+          <code className="font-mono">@devfellowship/components</code>.
+        </CardContent>
+      </Card>
+    </AppLayout>
   );
 }
