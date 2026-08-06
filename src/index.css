@@ -1,22 +1,70 @@
-@import "tailwindcss";
+/* DFL Design System v3 wiring.
+ *
+ * Order matters: the DS theme must be imported BEFORE `tailwindcss` so the
+ * `@theme inline` block below can map DS custom properties onto Tailwind v4
+ * `--color-*` entries. Without those entries Tailwind never emits the
+ * utilities (`bg-background`, `text-muted-foreground`, `bg-sidebar-*`, …) and
+ * DS components render colourless.
+ */
 @import "@devfellowship/components/styles";
-@source "../node_modules/@devfellowship/components/dist";
+@import "tailwindcss";
 
-@theme {
-  --color-brand-50: oklch(97% 0.02 250);
-  --color-brand-100: oklch(93% 0.05 250);
-  --color-brand-200: oklch(86% 0.1 250);
-  --color-brand-300: oklch(76% 0.15 250);
-  --color-brand-400: oklch(64% 0.2 250);
-  --color-brand-500: oklch(54% 0.22 250);
-  --color-brand-600: oklch(46% 0.2 250);
-  --color-brand-700: oklch(38% 0.17 250);
-  --color-brand-800: oklch(30% 0.13 250);
-  --color-brand-900: oklch(22% 0.09 250);
-  --color-brand-950: oklch(15% 0.06 250);
+@source "../node_modules/@devfellowship/components/dist";
+@plugin "tailwindcss-animate";
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar-background: var(--sidebar-background);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
 }
 
-:root {
-  font-family: system-ui, -apple-system, sans-serif;
-  -webkit-font-smoothing: antialiased;
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
 }
